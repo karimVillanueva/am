@@ -60,3 +60,16 @@ La inteligencia de negocio es **privada**: leads, calificación, citas, tasas de
 Cuando se integre Ouhnou REI, establecer una **aplicación o área privada separada** (ejemplo: `studio`), con autenticación real, autorización server-side por organización/rol, aislamiento de datos, logs de acceso y API privada. Ocultar enlaces, agregar `noindex`, o mostrar `0` **no constituye control de acceso**. Hasta entonces, no distribuir el módulo de BI ni sus endpoints.
 
 La landing puede mostrar únicamente inmuebles expresamente autorizados para publicación, sin cifras de negocio agregadas. Nunca conectar `public/summary` a información comercial confidencial.
+
+## Actualización desde el MVP anterior
+
+Si el repositorio venía de una versión con panel de demostración, **elimina la carpeta `app/admin/` del repositorio y confirma su borrado en Git**. Copiar los archivos del ZIP sobre el repositorio no elimina archivos antiguos. Como protección adicional, `npm run build` ejecuta `prebuild` y elimina esa ruta residual antes de compilar. El sitio público no incluye dashboard ni endpoints de inteligencia de negocio.
+
+```bash
+git rm -r app/admin
+git add .
+git commit -m "Remove legacy admin dashboard from public broker site"
+git push
+```
+
+Si Git indica que la carpeta ya no existe, no necesitas ejecutar `git rm`.
