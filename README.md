@@ -4,10 +4,9 @@ Proyecto en **Next.js 16 (App Router) + React + TypeScript**, preparado para des
 
 ## Contenido
 
-- `/`: landing inmobiliaria responsive y catálogo de propiedades. Sin API, muestra catálogo vacío y contador **0**.
-- `/admin`: **vista pública de demostración**, con métricas **0** y cero datos personales. NO ES un panel administrativo autenticado. No se deben conectar datos privados a esta ruta sin control de acceso.
+- `/`: landing inmobiliaria responsive y catálogo de propiedades. Sin API, muestra un catálogo vacío, sin publicar estadísticas comerciales.
 - `/privacidad`: aviso informativo de la demostración. Antes de captar prospectos se debe completar el aviso legal definitivo.
-- `lib/data.ts`: adaptador para futura API. Sin `REI_API_BASE_URL` o con error, devuelve datos vacíos o cero. Por seguridad, `getDashboardData()` siempre devuelve ceros hasta que exista autenticación.
+- `lib/data.ts`: adaptador exclusivamente para datos públicos autorizados; ante fallo de API, muestra un catálogo vacío.
 
 ## Ejecutar localmente
 
@@ -37,11 +36,11 @@ Si se desea cambiar el nombre visible: establecer `NEXT_PUBLIC_BROKER_NAME` (por
 - Se incluye un aviso de privacidad **de demostración**, no una certificación legal de cumplimiento de RGPD/GDPR o ley mexicana.
 - El proveedor de hosting puede procesar datos técnicos de conexión; revisar configuración de alojamiento, contratos de tratamiento y transferencias antes de producción.
 - Antes del lanzamiento comercial: confirmar identidad del bróker, canales reales, permisos para marcas de desarrolladores, inventario, precios y condiciones; publicar aviso legal definitivo conforme a las jurisdicciones aplicables.
-- No introducir API token administrativo en variables `NEXT_PUBLIC_*`. No mostrar prospectos en `/admin` sin autenticación/autorización server-side.
+- No introducir API token administrativo en variables `NEXT_PUBLIC_*`. No existe ruta `/admin` en esta entrega. Los indicadores, los prospectos y el pipeline comercial se reservan para un sistema privado con autenticación, autorización por roles y controles del servidor.
 
 ## Integración futura
 
-`REI_API_BASE_URL=https://api.example.com/` y, si corresponde, `REI_API_TOKEN` **solo del servidor**. `lib/data.ts` intenta obtener `GET public/summary` y valida tipos básicos; ante ausencia o error vuelve a valores vacíos/0. El contrato se puede adaptar a la futura API real. La ruta `/admin` **no consulta ningún endpoint protegido**.
+`REI_API_BASE_URL=https://api.example.com/` y, si corresponde, `REI_API_TOKEN` **solo del servidor**. `lib/data.ts` intenta obtener `GET public/summary` y valida tipos básicos; ante ausencia o error vuelve a valores vacíos/0. El contrato se puede adaptar a la futura API real. No se incluye ruta de administración ni dashboard en el despliegue público.
 
 ## Verificación
 
@@ -53,3 +52,11 @@ npm run build
 ## Nota de identidad
 
 El proyecto utiliza **Adrián Martínez**, nombre confirmado para este bróker y consistente con la documentación histórica de Ouhnou REI. Los testimonios, años de experiencia, certificaciones y cifras de venta no se inventan.
+
+## Inteligencia de negocio: fuera del sitio público
+
+La inteligencia de negocio es **privada**: leads, calificación, citas, tasas de conversión, atribución, costos, comisiones y resultados comerciales no deben quedar disponibles en la landing ni en endpoints públicos.
+
+Cuando se integre Ouhnou REI, establecer una **aplicación o área privada separada** (ejemplo: `studio`), con autenticación real, autorización server-side por organización/rol, aislamiento de datos, logs de acceso y API privada. Ocultar enlaces, agregar `noindex`, o mostrar `0` **no constituye control de acceso**. Hasta entonces, no distribuir el módulo de BI ni sus endpoints.
+
+La landing puede mostrar únicamente inmuebles expresamente autorizados para publicación, sin cifras de negocio agregadas. Nunca conectar `public/summary` a información comercial confidencial.
